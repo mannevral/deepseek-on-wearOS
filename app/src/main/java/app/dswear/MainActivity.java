@@ -57,7 +57,6 @@ public class MainActivity extends Activity {
     private void ensureRuntime() {
         if (runtime == null) {
             runtime = GeckoRuntime.create(getApplicationContext());
-            runtime.warmUp();
         }
     }
 

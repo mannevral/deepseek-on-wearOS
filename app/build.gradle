@@ -4,14 +4,19 @@ plugins {
 
 android {
     namespace 'app.dswear'
-    compileSdk 34
+    compileSdk 35
 
     defaultConfig {
         applicationId 'app.dswear'
-        minSdk 30          // Wear OS 3+
-        targetSdk 34
-        versionCode 1
-        versionName '1.0'
+        minSdk 30
+        targetSdk 35
+        versionCode 2
+        versionName '2.0'
+        ndk {
+            // OnePlus Watch 4 uses a 64-bit ARM platform. Ship only the matching
+            // GeckoView runtime to avoid bundling unused native browser engines.
+            abiFilters 'arm64-v8a'
+        }
     }
 
     buildTypes {
@@ -19,7 +24,6 @@ android {
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-            // Подпись debug-ключом, чтобы APK сразу ставился (для личного использования)
             signingConfig signingConfigs.debug
         }
     }
@@ -28,6 +32,9 @@ android {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
+}
 
-    // Никаких зависимостей — только платформенный WebView
+dependencies {
+    // Embedded Firefox engine: the app no longer depends on Android System WebView.
+    implementation 'org.mozilla.geckoview:geckoview-arm64-v8a:162.0.20261214154921'
 }

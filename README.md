@@ -3,15 +3,13 @@
 Компактный клиент web-версии DeepSeek (chat.deepseek.com) с входом в аккаунт — без API-ключей.
 Чистый Java, ноль зависимостей, R8 + shrinkResources → APK порядка 50–100 КБ.
 
-## Сборка через GitHub Actions (без ПК)
-1. Загрузите содержимое папки в репозиторий GitHub (включая `.github/workflows/build.yml`).
-2. Вкладка **Actions → Build APK → Run workflow**.
-3. Скачайте артефакт `builds` → `DeepSeekWear.apk`.
-
-## Локально
-Откройте в Android Studio и выполните `Build > Build APK` (variant `release`).
+## APK файл
+оон будет находиться в релизе
 
 ## Установка на часы
+Два способа: 
+1.universal installer
+2.adb:
 `adb connect <ip-часов>:<порт>` → `adb install DeepSeekWear.apk`
 (Отладка по Wi-Fi: Настройки часов → Для разработчиков).
 
